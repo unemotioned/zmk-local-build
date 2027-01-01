@@ -20,9 +20,9 @@ done
 
 # Parse build.yaml to get board and shield names
 if command -v yq &>/dev/null; then
-    shield_left=$(yq '.include[] | select(.shield == "*_left") | .shield' build.yaml)
-    shield_right=$(yq '.include[] | select(.shield == "*_right") | .shield' build.yaml)
-    board=$(yq '.include[] | select(.shield == "*_left") | .board' build.yaml)
+    board=$(yq -r '.include[0].board' build.yaml)
+    shield_left=$(yq -r '.include[0].shield' build.yaml)
+    shield_right=$(yq -r '.include[1].shield' build.yaml)
 else
     printf "ERROR: Install package \`yq\` to parse the build.yaml\n"
     exit 1
